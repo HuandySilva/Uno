@@ -9,7 +9,6 @@ export default function LanguageSelector() {
   const mudarIdioma = (lang: string) => {
     i18n.changeLanguage(lang);
 
-    // Anúncio para o leitor de telas após a troca
     const msg =
       lang === "pt"
         ? "Idioma alterado para Português"

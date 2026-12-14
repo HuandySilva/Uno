@@ -43,6 +43,10 @@ export default function MyMainScreen() {
     router.push("/GameScreen");
   };
 
+  const irParaLobbyOnline = () => {
+    router.push("/onlineLobby");
+  };
+
   const handleNavegacao = (rota: string) => {
     setMenuVisivel(false);
     router.push(rota as any);
@@ -82,6 +86,17 @@ export default function MyMainScreen() {
         </TouchableOpacity>
       </View>
 
+      <TouchableOpacity
+        style={[
+          styles.playButton,
+          { backgroundColor: "#34C759", marginTop: 20 },
+        ]}
+        onPress={irParaLobbyOnline}
+        accessibilityLabel="Jogar Online com Amigos"
+        accessibilityRole="button"
+      >
+        <Text style={styles.playButtonText}>JOGAR ONLINE</Text>
+      </TouchableOpacity>
       <OptionsMenu
         visivel={menuVisivel}
         onFechar={() => setMenuVisivel(false)}
