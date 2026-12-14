@@ -12,7 +12,12 @@ type Action =
     }
   | {
       type: "COMPRAR_CARTAS";
-      payload: { cartas: CartaUno[]; paraQuem: "jogador" | "pc" };
+      payload: {
+        cartas: CartaUno[];
+        paraQuem: "jogador" | "pc";
+        baralhoRestante?: CartaUno[];
+        limparHistorico?: boolean;
+      };
     }
   | { type: "MUDAR_COR"; payload: CorCarta }
   | { type: "FINALIZAR_TURNO" }
@@ -110,10 +115,18 @@ export function unoReducer(state: UnoState, action: Action): UnoState {
     }
 
     case "COMPRAR_CARTAS": {
-      const { cartas, paraQuem } = action.payload;
+      const {
+        cartas,
+        paraQuem,
+        baralhoRestante,
+        limparHistorico,
+      } = action.payload;
       return {
         ...state,
-        baralho: state.baralho.slice(0, state.baralho.length - cartas.length),
+        baralho:
+          baralhoRestante ??
+          state.baralho.slice(0, state.baralho.length - cartas.length),
+        historicoMesa: limparHistorico ? [] : state.historicoMesa,
         maoJogador:
           paraQuem === "jogador"
             ? [...state.maoJogador, ...cartas]

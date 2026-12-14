@@ -56,6 +56,7 @@ export function useUnoGame() {
     corAtual,
     jaComprouNoTurno,
     precisaComprar,
+    quantidadeParaComprar,
     aguardandoUno,
     jogadorDisseUno,
   } = state;
@@ -282,22 +283,36 @@ export function useUnoGame() {
   function comprar() {
     if (jaComprouNoTurno) return;
 
-    if (baralho.length === 0) {
-      reembaralharHistorico();
-    }
+    const compraObrigatoria = precisaComprar;
+    const quantidadeSolicitada =
+      quantidadeParaComprar && quantidadeParaComprar > 0
+        ? quantidadeParaComprar
+        : quantosComprar(cartaTopo, false, precisaComprar, historicoMesa);
 
-    const quantidade = quantosComprar(
-      cartaTopo,
-      false,
-      precisaComprar,
-      historicoMesa,
+    // Se o monte não tiver cartas suficientes, mistura o descarte de volta
+    // antes de comprar. A carta do topo não está em historicoMesa, então fica
+    // preservada na mesa.
+    const reciclarDescarte =
+      baralho.length < quantidadeSolicitada && historicoMesa.length > 0;
+    const monteDisponivel = reciclarDescarte
+      ? [...baralho, ...shuffle(historicoMesa)]
+      : baralho;
+    const quantidade = Math.min(quantidadeSolicitada, monteDisponivel.length);
+    const compradas = monteDisponivel.slice(-quantidade);
+    const baralhoRestante = monteDisponivel.slice(
+      0,
+      monteDisponivel.length - quantidade,
     );
-    const compradas = baralho.slice(-quantidade);
     const quem = vezDoJogador ? "jogador" : "pc";
 
     dispatch({
       type: "COMPRAR_CARTAS",
-      payload: { cartas: compradas, paraQuem: quem },
+      payload: {
+        cartas: compradas,
+        paraQuem: quem,
+        baralhoRestante,
+        limparHistorico: reciclarDescarte,
+      },
     });
 
     tocarSom("draw");
@@ -307,6 +322,12 @@ export function useUnoGame() {
     dispatch({ type: "SET_UNO", payload: { quem, valor: false } });
 
     if (vezDoJogador) totalDrawnInMatch.current += quantidade;
+
+    // Uma punição (+2, +4 ou Bomba) encerra o turno de quem comprou.
+    if (compraObrigatoria) {
+      dispatch({ type: "FINALIZAR_TURNO" });
+      return;
+    }
 
     // Lógica de Verificação de Jogada
     const maoAtualizada = vezDoJogador
