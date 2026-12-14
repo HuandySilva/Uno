@@ -1,34 +1,57 @@
-import { Audio } from "expo-av";
+import {
+  createAudioPlayer,
+  setAudioModeAsync,
+  type AudioPlayer,
+} from "expo-audio";
+
 import { CartaUno } from "../types/CartaUno";
 import { SPECIAL_SOUNDS } from "../config/soundRegistry";
 
+let audioModeConfigured = false;
+
+async function configureAudio() {
+  if (audioModeConfigured) return;
+
+  await setAudioModeAsync({
+    playsInSilentMode: true,
+    interruptionMode: "mixWithOthers",
+  });
+
+  audioModeConfigured = true;
+}
+
 /**
- * Função genérica blindada para Android SDK 55
+ * Reproduz efeitos sonoros e libera o player
+ * automaticamente quando a reprodução termina.
  */
-async function playSound(path: any, volume: number = 1.0) {
+async function playSound(path: number, volume: number = 1.0): Promise<void> {
+  let player: AudioPlayer | null = null;
+  let subscription: { remove: () => void } | null = null;
+
   try {
-    // Configura o modo de áudio antes de tocar (ajuda o Android a achar o módulo)
-    await Audio.setAudioModeAsync({
-      playsInSilentModeIOS: true,
-      staysActiveInBackground: false,
-      shouldDuckAndroid: true,
-    });
+    await configureAudio();
 
-    const { sound } = await Audio.Sound.createAsync(path, {
-      shouldPlay: false,
-      volume: volume,
-    });
+    player = createAudioPlayer(path);
+    player.volume = volume;
 
-    await sound.playAsync();
+    const currentPlayer = player;
 
-    // Liberação de memória obrigatória para evitar erro de ExponentAV
-    sound.setOnPlaybackStatusUpdate(async (status) => {
-      if (status.isLoaded && status.didJustFinish) {
-        await sound.unloadAsync();
-      }
-    });
+    subscription = currentPlayer.addListener(
+      "playbackStatusUpdate",
+      (status) => {
+        if (status.didJustFinish) {
+          subscription?.remove();
+          currentPlayer.remove();
+        }
+      },
+    );
+
+    player.play();
   } catch (error) {
-    console.warn("Erro ao processar áudio no Android:", error);
+    subscription?.remove();
+    player?.remove();
+
+    console.warn("[SoundUtils] Erro ao reproduzir áudio:", error);
   }
 }
 
@@ -49,25 +72,28 @@ export async function playPunishmentSound() {
 }
 
 /**
- * Toca música de fundo de forma segura
+ * Música de fundo em loop.
+ * O componente responsável pela música controla seu ciclo de vida.
  */
-export async function playBackgroundMusic(): Promise<Audio.Sound | null> {
+export async function playBackgroundMusic(): Promise<AudioPlayer | null> {
   try {
-    const { sound } = await Audio.Sound.createAsync(
-      require("@/assets/sounds/background.mp3"),
-      { isLooping: true, volume: 0.1 },
-    );
-    await sound.playAsync();
-    return sound;
-  } catch (e) {
-    console.error("Erro na música de fundo:", e);
+    await configureAudio();
+
+    const player = createAudioPlayer(require("@/assets/sounds/background.mp3"));
+
+    player.loop = true;
+    player.volume = 0.1;
+    player.play();
+
+    return player;
+  } catch (error) {
+    console.error("[SoundUtils] Erro na música de fundo:", error);
     return null;
   }
 }
 
 export async function playCardSound(carta: CartaUno) {
-  // 1. Som padrão de descarte
-  let soundPath = require("@/assets/sounds/card.mp3");
+  let soundPath: number = require("@/assets/sounds/card.mp3");
 
   if (carta.acaoEspecial && SPECIAL_SOUNDS[carta.acaoEspecial]) {
     soundPath = SPECIAL_SOUNDS[carta.acaoEspecial];
@@ -76,14 +102,17 @@ export async function playCardSound(carta: CartaUno) {
   await playSound(soundPath);
 }
 
-function getEndingSound(ending: string) {
+function getEndingSound(ending: string): number | null {
   switch (ending) {
     case "winner":
       return require("@/assets/sounds/winner.mp3");
+
     case "loser":
       return require("@/assets/sounds/loser.mp3");
+
     case "draw":
       return require("@/assets/sounds/draw.mp3");
+
     default:
       return null;
   }
@@ -91,7 +120,8 @@ function getEndingSound(ending: string) {
 
 export async function playEndingSound(ending: string) {
   const sound = getEndingSound(ending);
-  if (sound) {
+
+  if (sound !== null) {
     await playSound(sound, 1.0);
   }
 }
