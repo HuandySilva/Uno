@@ -6,6 +6,16 @@
   "Play_online_btn": "PLAY ONLINE",
   "Play_online_accessibility": "Play online with friends",
   "Settings": "SETTINGS",
+  "Help_title": "Help",
+  "Help_treta_intro": "Treta mode mixes classic cards with special cards that have chaotic effects. Each one can change the course of the match:",
+  "Help_treta_cards": {
+    "gado": "Steals the opponent's highest-scoring card and adds it to your hand.",
+    "bomba": "The opponent must draw 12 cards.",
+    "cachaca": "Randomly selects an effect: draw cards, skip a turn, or play a random card.",
+    "olhar_43": "Hypnotizes the opponent for three turns. During that time, the player who used the card keeps playing.",
+    "lata_lixo": "Passes up to two of the highest-numbered cards in your hand to the opponent.",
+    "propina": "Gives the opponent a Wild card and lets the player who used it play again."
+  },
   "Top_card_label": "Top card:",
   "Match": "Match",
   "Draw": "Draw",

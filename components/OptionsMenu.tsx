@@ -47,11 +47,14 @@ export default function OptionsMenu({ visivel, onFechar, onNavegar }: Props) {
             <Text style={styles.menuItemText}>⚙️ {t("Settings")}</Text>
           </TouchableOpacity>
 
-          {/* Espaço reservado para a futura Ajuda */}
-          {/* <TouchableOpacity style={styles.menuItem} onPress={() => onNavegar("/HelpScreen")}>
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => onNavegar("/help")}
+            accessibilityRole="button"
+            accessibilityLabel={t("Help_title")}
+          >
             <Text style={styles.menuItemText}>❓ {t("Help_title")}</Text>
-          </TouchableOpacity> 
-          */}
+          </TouchableOpacity>
 
           <TouchableOpacity
             style={[styles.menuItem, styles.closeMenuItem]}

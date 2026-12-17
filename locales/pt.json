@@ -6,6 +6,16 @@
   "Play_online_btn": "JOGAR ONLINE",
   "Play_online_accessibility": "Jogar online com amigos",
   "Settings": "CONFIGURAÇÕES",
+  "Help_title": "Ajuda",
+  "Help_treta_intro": "O Modo Treta mistura as cartas clássicas com cartas especiais de efeitos caóticos. Cada uma pode mudar o rumo da partida:",
+  "Help_treta_cards": {
+    "gado": "Rouba do adversário a carta de maior pontuação e a adiciona à sua mão.",
+    "bomba": "O adversário precisa comprar 12 cartas.",
+    "cachaca": "Sorteia um efeito: comprar cartas, pular a vez ou jogar uma carta aleatória.",
+    "olhar_43": "Hipnotiza o adversário por três turnos. Nesse período, quem jogou a carta continua jogando.",
+    "lata_lixo": "Passa ao adversário até duas cartas numéricas de maior valor da sua mão.",
+    "propina": "Dá um Coringa ao adversário e permite que quem jogou a carta jogue novamente."
+  },
   "Top_card_label": "Carta no topo:",
   "Match": "Partida",
   "Draw": "Comprar",
