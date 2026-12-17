@@ -39,7 +39,7 @@ const initialState: UnoState = {
 
 export function useUnoGame() {
   const { t } = useTranslation();
-  const { tocarSom } = useUnoAudio();
+  const { tocarSom, ajustarVelocidadeMusica } = useUnoAudio();
   const { anunciarCarta, anunciarPunicao, anunciarCompra, announce } =
     useGameAnnouncements();
   const startTime = useRef<number>(Date.now());
@@ -69,6 +69,23 @@ export function useUnoGame() {
     () => finalizarJanelaUno(true), // O que fazer quando balançar
     aguardandoUno, // Só ativa quando estiver no modo "Aguardando Uno"
   );
+
+  useEffect(() => {
+    if (
+      status === "INICIO" ||
+      status === "FIM" ||
+      maoJogador.length === 0 ||
+      maoPC.length === 0
+    ) {
+      ajustarVelocidadeMusica(1);
+      return;
+    }
+
+    const menorMao = Math.min(maoJogador.length, maoPC.length);
+    const velocidade = menorMao <= 1 ? 1.3 : menorMao <= 2 ? 1.15 : 1;
+
+    ajustarVelocidadeMusica(velocidade);
+  }, [maoJogador.length, maoPC.length, status, ajustarVelocidadeMusica]);
 
   useEffect(() => {
     // 1. O Juiz só olha o placar se a bola estiver rolando
