@@ -11,46 +11,46 @@ import {
 import { useTranslation } from "react-i18next";
 import { useCardTranslator } from "@/hooks/useCardTranslator";
 
-interface Props {
-  visivel: boolean;
-  onFechar: () => void;
-  onEscolher: (cor: string) => void;
+interface ChooseColorDialogProps {
+  visible: boolean;
+  onClose: () => void;
+  onChooseColor: (color: string) => void;
 }
 
-export default function EscolherCorDialog({
-  visivel,
-  onFechar,
-  onEscolher,
-}: Props) {
+export default function ChooseColorDialog({
+  visible,
+  onClose,
+  onChooseColor,
+}: ChooseColorDialogProps) {
   const { t } = useTranslation();
   const { getColorKey } = useCardTranslator();
-  const tituloRef = useRef<any>(null);
+  const titleRef = useRef<any>(null);
 
   useEffect(() => {
-    if (visivel && tituloRef.current) {
+    if (visible && titleRef.current) {
       if (Platform.OS === "web") {
-        tituloRef.current.focus?.();
+        titleRef.current.focus?.();
       } else {
-        AccessibilityInfo.setAccessibilityFocus(tituloRef.current);
+        AccessibilityInfo.setAccessibilityFocus(titleRef.current);
       }
     }
-  }, [visivel]);
+  }, [visible]);
 
-  const cores = ["vermelho", "azul", "verde", "amarelo"];
+  const colors = ["vermelho", "azul", "verde", "amarelo"];
 
   return (
     <Modal
-      visible={visivel}
+      visible={visible}
       transparent
       animationType="fade"
-      onRequestClose={onFechar}
+      onRequestClose={onClose}
       accessibilityViewIsModal
     >
       <View style={styles.overlay}>
-        <View style={styles.dialogo}>
+        <View style={styles.dialog}>
           <Text
-            ref={tituloRef}
-            style={styles.titulo}
+            ref={titleRef}
+            style={styles.title}
             accessible
             accessibilityRole="header"
             {...(Platform.OS === "web" ? { tabIndex: -1 } : {})}
@@ -59,23 +59,23 @@ export default function EscolherCorDialog({
             {t("Wild_card_played_title")}
           </Text>
 
-          <Text style={styles.subtitulo}>{t("Choose_color_title")}</Text>
+          <Text style={styles.subtitle}>{t("Choose_color_title")}</Text>
 
-          {cores.map((corValor) => {
-            const corChave = getColorKey(corValor);
-            const nomeTraduzido = t(`colors.${corChave}`);
+          {colors.map((colorValue) => {
+            const colorKey = getColorKey(colorValue);
+            const translatedColor = t(`colors.${colorKey}`);
 
             return (
               <TouchableOpacity
-                key={corValor}
-                onPress={() => onEscolher(corValor)}
-                style={styles.botaoCor}
+                key={colorValue}
+                onPress={() => onChooseColor(colorValue)}
+                style={styles.colorButton}
                 accessibilityLabel={t("Choose_color_btn_acc", {
-                  color: nomeTraduzido,
+                  color: translatedColor,
                 })}
                 accessibilityRole="button"
               >
-                <Text style={styles.opcao}>{nomeTraduzido}</Text>
+                <Text style={styles.option}>{translatedColor}</Text>
               </TouchableOpacity>
             );
           })}
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  dialogo: {
+  dialog: {
     backgroundColor: "#fff",
     padding: 24,
     borderRadius: 16,
@@ -104,27 +104,27 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
   },
-  titulo: {
+  title: {
     fontSize: 22,
     fontWeight: "bold",
     marginBottom: 8,
     textAlign: "center",
     color: "#000",
   },
-  subtitulo: {
+  subtitle: {
     fontSize: 18,
     marginBottom: 16,
     textAlign: "center",
     color: "#444",
   },
-  botaoCor: {
+  colorButton: {
     width: "100%",
     paddingVertical: 12,
     alignItems: "center",
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: "#eee",
   },
-  opcao: {
+  option: {
     fontSize: 18,
     color: "#007AFF",
     fontWeight: "500",

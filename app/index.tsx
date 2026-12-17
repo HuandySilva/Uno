@@ -12,7 +12,7 @@ import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useState } from "react";
 import * as ScreenOrientation from "expo-screen-orientation";
 import { useTranslation } from "react-i18next";
-import OptionsMenu from "@/components/OptionsMenu";
+import OptionsMenu from "@/components/navigation/OptionsMenu";
 
 export default function MyMainScreen() {
   const { t } = useTranslation();

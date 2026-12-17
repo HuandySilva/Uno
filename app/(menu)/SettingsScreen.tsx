@@ -8,9 +8,9 @@ import {
   ScrollView,
 } from "react-native";
 import { useRouter } from "expo-router";
-import LanguageSelector from "@/components/LanguageSelector";
-import GameModeSelector from "@/components/GameModeSelector";
-import { useSettings } from "../context/SettingsContext";
+import LanguageSelector from "@/components/settings/LanguageSelector";
+import GameModeSelector from "@/components/settings/GameModeSelector";
+import { useSettings } from "@/context/SettingsContext";
 import { useTranslation } from "react-i18next";
 
 export default function SettingsScreen() {

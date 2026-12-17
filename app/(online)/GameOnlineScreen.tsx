@@ -11,15 +11,15 @@ import { useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { useCardTranslator } from "@/hooks/useCardTranslator";
-import { useUnoSignalR } from "../hooks/useUnoSignalR";
+import { useUnoSignalR } from "@/hooks/useUnoSignalR";
 
 // Imports com a nomenclatura padronizada em inglês
-import WaitingRoomOnline from "@/components/WaitingRoomOnline";
-import StatusBoard from "@/components/StatusBoard";
-import PopupEscolherCor from "@/components/PopupEscolherCor";
-import ChooseCard from "@/components/ChooseCard";
-import ChosenColorBanner from "@/components/ChosenColorBanner";
-import ConfirmDialog from "@/components/ConfirmDialog";
+import WaitingRoomOnline from "@/components/online/WaitingRoomOnline";
+import StatusBoard from "@/components/game/StatusBoard";
+import ChooseColorDialog from "@/components/game/ChooseColorDialog";
+import ChooseCard from "@/components/game/ChooseCard";
+import ChosenColorBanner from "@/components/game/ChosenColorBanner";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 export default function GameOnlineScreen() {
   const { t } = useTranslation();
@@ -135,10 +135,10 @@ export default function GameOnlineScreen() {
         )
       )}
 
-      <PopupEscolherCor
-        visivel={showColorPopup}
-        onFechar={() => {}}
-        onEscolher={enviarNovaCor}
+      <ChooseColorDialog
+        visible={showColorPopup}
+        onClose={() => {}}
+        onChooseColor={enviarNovaCor}
       />
 
       <ConfirmDialog
