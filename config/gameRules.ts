@@ -1,4 +1,5 @@
 import { UnoState } from "@/types/UnoState";
+import { CartaUno } from "@/types/CartaUno";
 import { RegraExecutora } from "@/types/UnoRules";
 import * as TretaHelpers from "@/utils/tretaHelpers";
 
@@ -69,26 +70,20 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
 
   propina: (state) => {
     const quemJoga = state.vezDoJogador ? "jogador" : "pc";
-    const maoAlvo =
-      quemJoga === "jogador" ? [...state.maoPC] : [...state.maoJogador];
-
-    const coringaSuborno = {
+    const coringaSuborno: CartaUno = {
       id: `propina-${Math.random()}`,
       cor: "preto",
       acaoEspecial: "coringa",
-      valorPontos: 50,
     };
 
     return {
-      maoJogador:
-        quemJoga === "jogador"
-          ? state.maoJogador
-          : [...maoAlvo, coringaSuborno],
-      maoPC:
-        quemJoga === "pc" ? state.maoJogador : [...maoAlvo, coringaSuborno],
-      vezDoJogador: quemJoga === "jogador",
+      ...(quemJoga === "jogador"
+        ? { maoPC: [...state.maoPC, coringaSuborno] }
+        : { maoJogador: [...state.maoJogador, coringaSuborno] }),
       statusMensagem:
-        "Propina aceita! Você deu um Coringa e comprou o turno do outro.",
+        quemJoga === "jogador"
+          ? "Propina aceita! Você deu um Coringa e joga novamente."
+          : "O PC deu um Coringa para você e jogará novamente.",
     };
   },
 };

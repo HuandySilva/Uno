@@ -226,6 +226,7 @@ export function useUnoGame() {
       if (
         carta.acaoEspecial !== "coringa" &&
         carta.acaoEspecial !== "comprarQuatro" &&
+        carta.acaoEspecial !== "propina" &&
         !ehBloqueio
       ) {
         dispatch({ type: "FINALIZAR_TURNO" });
@@ -274,7 +275,10 @@ export function useUnoGame() {
         if (disseUno) tocarSom("uno");
       }
 
-      if (!ehCartaDeBloqueio(cartaJogavel)) {
+      if (
+        !ehCartaDeBloqueio(cartaJogavel) &&
+        cartaJogavel.acaoEspecial !== "propina"
+      ) {
         dispatch({ type: "FINALIZAR_TURNO" });
       }
     } else if (baralho.length > 0 && !jaComprouNoTurno) {

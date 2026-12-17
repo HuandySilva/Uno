@@ -5,7 +5,13 @@ export type AcaoEspecial =
   | "reverso"
   | "comprarDois"
   | "comprarQuatro"
-  | "coringa";
+  | "coringa"
+  | "gado"
+  | "bomba"
+  | "cachaca"
+  | "olhar_43"
+  | "lata_lixo"
+  | "propina";
 
 export interface CartaUno {
   id: string; // um identificador para a carta
