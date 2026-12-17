@@ -157,7 +157,6 @@ export default function StatsScreen() {
         </View>
       </ScrollView>
 
-      <Text style={styles.footer}>v1.1.0 - Score System Active</Text>
     </View>
   );
 }
@@ -246,11 +245,5 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
     letterSpacing: 1.2,
-  },
-  footer: {
-    textAlign: "center",
-    paddingBottom: 20,
-    fontSize: 12,
-    color: "#999",
   },
 });

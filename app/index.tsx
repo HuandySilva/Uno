@@ -103,7 +103,6 @@ export default function MyMainScreen() {
         onNavegar={handleNavegacao}
       />
 
-      <Text style={styles.footer}>v1.0.0 - Mobile Core</Text>
     </SafeAreaView>
   );
 }
@@ -139,10 +138,9 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   content: {
-    flex: 1, // Faz o conteúdo ocupar o resto da tela
-    justifyContent: "center", // Centraliza verticalmente
+    flex: 1,
+    justifyContent: "center",
     alignItems: "center",
-    paddingBottom: 60, // Compensa visualmente o espaço do footer
   },
   title: {
     fontSize: 32,
@@ -172,13 +170,5 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "bold",
     letterSpacing: 1.2,
-  },
-  footer: {
-    position: "absolute",
-    bottom: 20,
-    width: "100%",
-    textAlign: "center",
-    fontSize: 12,
-    color: "#999",
   },
 });
