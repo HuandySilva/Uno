@@ -3,25 +3,25 @@ import { useTranslation } from "react-i18next";
 import { CartaUno } from "@/types/CartaUno";
 import { useCardTranslator } from "@/hooks/useCardTranslator";
 
-interface Props {
-  historico: CartaUno[];
+interface TableHistoryProps {
+  history: CartaUno[];
 }
 
-export default function HistoricoMesa({ historico }: Props) {
+export default function TableHistory({ history }: TableHistoryProps) {
   const { t } = useTranslation();
   const { getCardTranslation } = useCardTranslator();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>{t("History_label")}</Text>
-      {historico.length === 0 ? (
-        <Text style={styles.vazio}>{t("History_empty")}</Text>
+      <Text style={styles.title}>{t("History_label")}</Text>
+      {history.length === 0 ? (
+        <Text style={styles.empty}>{t("History_empty")}</Text>
       ) : (
-        historico
+        history
           .slice()
           .reverse()
-          .map((carta, index) => {
-            const { full } = getCardTranslation(carta);
+          .map((card, index) => {
+            const { full } = getCardTranslation(card);
             return (
               <Text key={index} style={styles.item}>
                 {full}
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#f0f0f0",
     borderRadius: 8,
   },
-  titulo: {
+  title: {
     fontSize: 18,
     fontWeight: "bold",
     marginBottom: 10,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   item: {
     fontSize: 16,
   },
-  vazio: {
+  empty: {
     fontStyle: "italic",
     color: "#999",
   },

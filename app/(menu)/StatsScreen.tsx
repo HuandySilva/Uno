@@ -12,7 +12,7 @@ import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useTranslation } from "react-i18next";
 import * as ScreenOrientation from "expo-screen-orientation";
-import { getStats, GameStats } from "../utils/StatsUtils";
+import { getStats, GameStats } from "@/utils/StatsUtils";
 
 export default function StatsScreen() {
   const { t } = useTranslation();
