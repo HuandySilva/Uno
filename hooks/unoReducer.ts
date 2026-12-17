@@ -67,6 +67,24 @@ export function unoReducer(state: UnoState, action: Action): UnoState {
         }
       }
 
+      // A regra da Lata de Lixo prepara as duas mãos antes da carta jogada
+      // ser descartada. Remova a Lata da mão atualizada para ela não voltar
+      // para a mão de quem jogou.
+      if (
+        acao === "lata_lixo" &&
+        mudancasTreta.maoJogador &&
+        mudancasTreta.maoPC
+      ) {
+        const maoDeQuemJogou =
+          deQuem === "jogador" ? mudancasTreta.maoJogador : mudancasTreta.maoPC;
+        const maoSemLata = maoDeQuemJogou.filter((c) => c.id !== carta.id);
+
+        mudancasTreta =
+          deQuem === "jogador"
+            ? { ...mudancasTreta, maoJogador: maoSemLata }
+            : { ...mudancasTreta, maoPC: maoSemLata };
+      }
+
       // 3. DEFINIÇÃO DE ESTADOS DE JOGO
       const bloqueio = ehCartaDeBloqueio(carta);
       const coringa = ehCoringa(carta);
