@@ -34,7 +34,7 @@ export default function ConfirmDialog({
               accessibilityLabel={t("quit_cancel")}
               accessibilityRole="button"
             >
-              <Text style={styles.btnTextCancel}>{t("game.quit_cancel")}</Text>
+              <Text style={styles.btnTextCancel}>{t("quit_cancel")}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity

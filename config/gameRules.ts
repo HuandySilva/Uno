@@ -7,7 +7,7 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
   bomba: (state) => ({
     precisaComprar: true,
     quantidadeParaComprar: 12,
-    statusMensagem: "BOOOM! Receba 12 cartas de presente!",
+    statusMensagem: "treta_announces.bomba",
   }),
 
   // GADO: O oponente é gado e te dá a melhor carta dele de presente
@@ -23,7 +23,7 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
     const resultado = TretaHelpers.encontrarMelhorCarta(maoDoGado);
 
     if (!resultado) {
-      return { statusMensagem: "O oponente é gado, mas está sem cartas!" };
+      return { statusMensagem: "treta_announces.gado_empty" };
     }
 
     // A Mágica: Remove do gado e coloca na sua mão
@@ -33,18 +33,25 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
     return {
       maoJogador: quemJogou === "jogador" ? minhaMao : maoDoGado,
       maoPC: quemJogou === "pc" ? minhaMao : maoDoGado,
-      statusMensagem: `Muuuu! O ${quemJogou === "jogador" ? "PC" : "Jogador"} foi gado e te deu um(a) ${resultado.carta.acaoEspecial || resultado.numero}!`,
+      statusMensagem: "treta_announces.gado",
     };
   },
 
   olhar_43: (state) => ({
     bloqueioAcumulado: 3,
-    statusMensagem: "Aquele olhar 43... você fica 3 turnos sem jogar!",
+    statusMensagem: "treta_announces.olhar_43",
   }),
 
   cachaca: (state) => {
     const efeito = TretaHelpers.sortearEfeitoCachaca();
-    return { statusMensagem: `Bebeu cachaça! O efeito foi: ${efeito}` };
+    const mensagens: Record<string, string> = {
+      comprar: "treta_announces.cachaca_draw",
+      pular: "treta_announces.cachaca_skip",
+      jogar_aleatoria: "treta_announces.cachaca_random_card",
+    };
+    return {
+      statusMensagem: mensagens[efeito] ?? "treta_announces.cachaca",
+    };
   },
 
   lata_lixo: (state) => {
@@ -55,7 +62,9 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
       quemJoga === "jogador" ? [...state.maoPC] : [...state.maoJogador];
 
     const { cartas, indices } = TretaHelpers.encontrarPioresCartas(maoDono, 2);
-    if (cartas.length === 0) return { statusMensagem: "Lata de lixo vazia!" };
+    if (cartas.length === 0) {
+      return { statusMensagem: "treta_announces.lata_lixo_empty" };
+    }
 
     indices.sort((a, b) => b - a).forEach((idx) => maoDono.splice(idx, 1));
     maoAlvo.push(...cartas);
@@ -63,8 +72,7 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
     return {
       maoJogador: quemJoga === "jogador" ? maoDono : maoAlvo,
       maoPC: quemJoga === "pc" ? maoDono : maoAlvo,
-      statusMensagem:
-        "Lata de lixo! Suas piores cartas agora são do adversário.",
+      statusMensagem: "treta_announces.lata_lixo",
     };
   },
 
@@ -80,10 +88,7 @@ export const REGRAS_TRETA: Record<string, RegraExecutora> = {
       ...(quemJoga === "jogador"
         ? { maoPC: [...state.maoPC, coringaSuborno] }
         : { maoJogador: [...state.maoJogador, coringaSuborno] }),
-      statusMensagem:
-        quemJoga === "jogador"
-          ? "Propina aceita! Você deu um Coringa e joga novamente."
-          : "O PC deu um Coringa para você e jogará novamente.",
+      statusMensagem: "treta_announces.propina",
     };
   },
 };

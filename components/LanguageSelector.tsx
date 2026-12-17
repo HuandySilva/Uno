@@ -2,15 +2,25 @@ import React from "react";
 import { View, Text, StyleSheet, AccessibilityInfo } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Picker } from "@react-native-picker/picker";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LANGUAGE_STORAGE_KEY, normalizeLanguage } from "@/i18n";
 
 export default function LanguageSelector() {
   const { t, i18n } = useTranslation();
 
-  const mudarIdioma = (lang: string) => {
-    i18n.changeLanguage(lang);
+  const mudarIdioma = async (lang: string) => {
+    const idioma = normalizeLanguage(lang);
+    if (!idioma) return;
+
+    await i18n.changeLanguage(idioma);
+    try {
+      await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, idioma);
+    } catch (error) {
+      console.warn("Erro ao salvar o idioma selecionado:", error);
+    }
 
     const msg =
-      lang === "pt"
+      idioma === "pt"
         ? "Idioma alterado para Português"
         : "Language changed to English";
     AccessibilityInfo.announceForAccessibility(msg);
@@ -24,7 +34,7 @@ export default function LanguageSelector() {
 
       <View style={styles.pickerWrapper}>
         <Picker
-          selectedValue={i18n.language.split("-")[0]} // Garante que pegue 'pt' ou 'en'
+          selectedValue={normalizeLanguage(i18n.language) ?? "pt"}
           onValueChange={(itemValue) => mudarIdioma(itemValue)}
           accessibilityLabel={t("Select_language_title")}
           mode="dropdown" // No Android, abre um menu em vez de um modal

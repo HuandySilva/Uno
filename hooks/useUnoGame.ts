@@ -18,6 +18,7 @@ import { UnoState } from "@/types/UnoState";
 import { decidirJogadaPC } from "@/utils/pcLogic";
 import { ehCartaDeBloqueio, ehCoringa } from "@/utils/gameHelpers";
 import { useSettings } from "../context/SettingsContext";
+import { useTranslation } from "react-i18next";
 
 const initialState: UnoState = {
   modoAtivo: "classico",
@@ -37,6 +38,7 @@ const initialState: UnoState = {
 };
 
 export function useUnoGame() {
+  const { t } = useTranslation();
   const { tocarSom } = useUnoAudio();
   const { anunciarCarta, anunciarPunicao, anunciarCompra, announce } =
     useGameAnnouncements();
@@ -150,7 +152,7 @@ export function useUnoGame() {
       dispatch({ type: "SET_UNO", payload: { quem: "jogador", valor: true } });
 
       tocarSom("uno");
-      announce("Uno registrado com sucesso!");
+      announce(t("Uno_registered_announce"));
     } else {
       // 4. Falha: O tempo acabou ou ele esqueceu
       aplicarPunicaoUno();
@@ -362,7 +364,7 @@ export function useUnoGame() {
       clearTimeout(timerUnoRef.current);
     }
 
-    announce("Partida encerrada. Retornando ao menu principal.");
+    announce(t("quit_announce"));
     router.replace("/");
   }
 

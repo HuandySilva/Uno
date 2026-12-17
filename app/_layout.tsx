@@ -7,29 +7,41 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import "react-native-reanimated";
 
 import { useColorScheme } from "@/hooks/useColorScheme";
-import "../i18n";
+import { i18nReady } from "../i18n";
 import { SettingsProvider } from "../context/SettingsContext";
-import { t } from "i18next";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const { t } = useTranslation();
+  const [languageLoaded, setLanguageLoaded] = useState(false);
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
 
   useEffect(() => {
-    if (loaded) {
+    i18nReady.then(
+      () => setLanguageLoaded(true),
+      (error) => {
+        console.error("Erro ao inicializar traduções:", error);
+        setLanguageLoaded(true);
+      },
+    );
+  }, []);
+
+  useEffect(() => {
+    if (loaded && languageLoaded) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+  }, [loaded, languageLoaded]);
 
-  if (!loaded) {
+  if (!loaded || !languageLoaded) {
     return null;
   }
 

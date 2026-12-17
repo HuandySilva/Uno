@@ -48,8 +48,8 @@ export default function SettingsScreen() {
           <GameModeSelector />
           <Text style={styles.subLabelMode}>
             {modoAtivo === "treta"
-              ? "Cartas raras e eventos caóticos ativados!"
-              : "Experiência clássica do jogo de cartas."}
+              ? t("Treta_Mode_Description")
+              : t("Classic_Mode_Description")}
           </Text>
         </View>
 
@@ -57,9 +57,13 @@ export default function SettingsScreen() {
         <View
           style={styles.settingItem}
           accessible={true}
-          accessibilityLabel={`Música de fundo: ${musicaAtivada ? "Ativada" : "Desativada"}`}
+          accessibilityLabel={t(
+            musicaAtivada
+              ? "Background_music_enabled"
+              : "Background_music_disabled",
+          )}
         >
-          <Text style={styles.label}>Música de Fundo</Text>
+          <Text style={styles.label}>{t("Background_music")}</Text>
           <Switch
             trackColor={{ false: "#767577", true: "#34C759" }}
             thumbColor={musicaAtivada ? "#fff" : "#f4f3f4"}
@@ -72,9 +76,11 @@ export default function SettingsScreen() {
         <View
           style={styles.settingItem}
           accessible={true}
-          accessibilityLabel={`Efeitos de som: ${sonsAtivados ? "Ativados" : "Desativados"}`}
+          accessibilityLabel={t(
+            sonsAtivados ? "Sound_effects_enabled" : "Sound_effects_disabled",
+          )}
         >
-          <Text style={styles.label}>Efeitos de Som</Text>
+          <Text style={styles.label}>{t("Sound_effects")}</Text>
           <Switch
             trackColor={{ false: "#767577", true: "#34C759" }}
             thumbColor={sonsAtivados ? "#fff" : "#f4f3f4"}

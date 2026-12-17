@@ -39,7 +39,7 @@ export default function GameScreen() {
   } = useUnoGame();
 
   const { t } = useTranslation();
-  const { getColorKey, getActionKey } = useCardTranslator();
+  const { getColorKey, getActionTranslationKey } = useCardTranslator();
 
   const [mostrarHistorico, setMostrarHistorico] = useState(false);
   const [mostrarBannerCor, setMostrarBannerCor] = useState(false);
@@ -68,7 +68,7 @@ export default function GameScreen() {
       {cartaTopo && (
         <Text style={styles.cartaTopo}>
           {cartaTopo.acaoEspecial
-            ? t(`actions.${getActionKey(cartaTopo.acaoEspecial)}`)
+            ? t(getActionTranslationKey(cartaTopo.acaoEspecial))
             : cartaTopo.numero}{" "}
           ({t(`colors.${getColorKey(cartaTopo.cor || corAtual)}`)})
         </Text>

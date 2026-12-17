@@ -17,7 +17,7 @@ export interface UnoState {
   jogadorDisseUno: boolean;
   pcDisseUno: boolean;
   quantidadeParaComprar?: number;
-  statusMensagem?: string;
+  statusMensagem?: string; // Chave i18n da mensagem de estado, quando disponível
   pendenteRouboMelhorCarta?: boolean; // Para a regra do Gado
   efeitoAleatorioAtivo?: boolean; // Para a Cachaça
   bloqueioAcumulado?: number; // Para o Olhar 43

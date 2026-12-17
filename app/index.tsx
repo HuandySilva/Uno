@@ -92,10 +92,10 @@ export default function MyMainScreen() {
           { backgroundColor: "#34C759", marginTop: 20 },
         ]}
         onPress={irParaLobbyOnline}
-        accessibilityLabel="Jogar Online com Amigos"
+        accessibilityLabel={t("Play_online_accessibility")}
         accessibilityRole="button"
       >
-        <Text style={styles.playButtonText}>JOGAR ONLINE</Text>
+        <Text style={styles.playButtonText}>{t("Play_online_btn")}</Text>
       </TouchableOpacity>
       <OptionsMenu
         visivel={menuVisivel}

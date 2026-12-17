@@ -19,14 +19,19 @@ const actionKeys: Record<string, string> = {
 export const useCardTranslator = () => {
   const { t } = useTranslation();
 
+  const getActionTranslationKey = (acao: string) => {
+    const actionKey = actionKeys[acao];
+    return actionKey ? `actions.${actionKey}` : `treta_actions.${acao}`;
+  };
   const getActionKey = (acao: string) => actionKeys[acao] || acao;
   const getColorKey = (cor: string) => colorKeys[cor] || "special";
 
   const getCardTranslation = (item: CartaUno) => {
-    const actionKey = getActionKey(item.acaoEspecial || "");
     const colorKey = getColorKey(item.cor || "");
 
-    const valor = item.acaoEspecial ? t(`actions.${actionKey}`) : item.numero;
+    const valor = item.acaoEspecial
+      ? t(getActionTranslationKey(item.acaoEspecial))
+      : item.numero;
 
     const corTraduzida = t(`colors.${colorKey}`);
 
@@ -42,5 +47,6 @@ export const useCardTranslator = () => {
     getCardTranslation,
     getColorKey,
     getActionKey,
+    getActionTranslationKey,
   };
 };

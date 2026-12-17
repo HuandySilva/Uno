@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
+import { useCardTranslator } from "@/hooks/useCardTranslator";
 
 interface StatusBoardProps {
   vezDoJogador: boolean;
@@ -16,6 +17,7 @@ export default function StatusBoard({
   corAtual,
 }: StatusBoardProps) {
   const { t } = useTranslation();
+  const { getColorKey } = useCardTranslator();
 
   return (
     <View style={styles.container}>
@@ -54,11 +56,11 @@ export default function StatusBoard({
         <View
           style={styles.colorIndicator}
           accessible={true}
-          accessibilityLabel={`${t("Choosen color")}: ${t(`colors.${corAtual}`)}`}
+          accessibilityLabel={`${t("Chosen_color")}: ${t(`colors.${getColorKey(corAtual)}`)}`}
         >
-          <Text style={styles.label}>{t("Choosen color")}: </Text>
+          <Text style={styles.label}>{t("Chosen_color")}: </Text>
           <Text style={[styles.value, { color: "#0056b3" }]}>
-            {t(`colors.${corAtual}`)}
+            {t(`colors.${getColorKey(corAtual)}`)}
           </Text>
         </View>
       )}

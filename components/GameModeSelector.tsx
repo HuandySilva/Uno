@@ -22,10 +22,7 @@ export default function GameModeSelector() {
         <Picker
           selectedValue={modoAtivo}
           onValueChange={(itemValue) => setModoAtivo(itemValue)}
-          accessibilityLabel={t(
-            "Select_Mode_Acc",
-            "Escolha o modo de jogo atual",
-          )}
+          accessibilityLabel={t("Select_Mode_Acc")}
           mode="dropdown" // No Android, o dropdown costuma ser melhor que o dialog
           style={styles.picker}
         >
@@ -47,8 +44,8 @@ export default function GameModeSelector() {
       <View style={styles.descriptionBox} accessibilityLiveRegion="polite">
         <Text style={styles.descriptionText}>
           {modoAtivo === "treta"
-            ? "Cuidado! Cartas de bomba e caos ativadas."
-            : "Regras clássicas para uma partida tranquila."}
+            ? t("Treta_Mode_Description")
+            : t("Classic_Mode_Description")}
         </Text>
       </View>
     </View>

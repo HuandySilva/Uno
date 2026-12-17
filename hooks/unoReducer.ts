@@ -62,7 +62,7 @@ export function unoReducer(state: UnoState, action: Action): UnoState {
             ...mudancasTreta,
             maoJogador: deQuem === "jogador" ? minhaMaoComRoubo : novaMaoAlvo,
             maoPC: deQuem === "pc" ? minhaMaoComRoubo : novaMaoAlvo,
-            statusMensagem: `Muuuu! ${deQuem === "jogador" ? "Você" : "O PC"} roubou a melhor carta!`,
+            statusMensagem: "treta_announces.gado",
           };
         }
       }
