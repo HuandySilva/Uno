@@ -115,12 +115,8 @@ export function unoReducer(state: UnoState, action: Action): UnoState {
     }
 
     case "COMPRAR_CARTAS": {
-      const {
-        cartas,
-        paraQuem,
-        baralhoRestante,
-        limparHistorico,
-      } = action.payload;
+      const { cartas, paraQuem, baralhoRestante, limparHistorico } =
+        action.payload;
       return {
         ...state,
         baralho:
@@ -165,7 +161,6 @@ export function unoReducer(state: UnoState, action: Action): UnoState {
         ...state,
         corAtual: action.payload,
         status: "JOGANDO",
-        vezDoJogador: !state.vezDoJogador,
       };
 
     case "SET_UNO":

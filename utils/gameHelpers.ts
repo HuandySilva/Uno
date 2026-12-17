@@ -116,33 +116,28 @@ export function podeJogar(
     // Se caiu aqui, não pode jogar mais nada, nem Especial, nem Bomba.
     return false;
   }
-
+  /*
   // --- DEBUG START ---
   console.log("=== DEBUG PODE JOGAR ===");
   console.log("Modo Ativo Recebido:", modoAtivo);
   console.log("Ação da Carta Atual:", carta?.acaoEspecial || "Nenhuma");
-
+*/
   const mapaDoModo = MAPA_GERAL_DE_REGRAS[modoAtivo];
-  console.log("Mapa do Modo Encontrado?:", !!mapaDoModo);
+  //  console.log("Mapa do Modo Encontrado?:", !!mapaDoModo);
 
   if (mapaDoModo) {
-    console.log("Regras disponíveis neste modo:", Object.keys(mapaDoModo));
+    //console.log("Regras disponíveis neste modo:", Object.keys(mapaDoModo));
     const regraEspecifica = mapaDoModo[carta.acaoEspecial || ""];
-    console.log("Regra específica para esta carta existe?:", !!regraEspecifica);
+    //console.log("Regra específica para esta carta existe?:", !!regraEspecifica);
   } else {
-    console.log(
+    /*console.log(
       "ERRO: Modo '" + modoAtivo + "' não existe no MAPA_GERAL_DE_REGRAS!",
-    );
+    );*/
   }
 
-  const temRegraEspecial = !!mapaDoModo?.[carta.acaoEspecial || ""];
-  console.log("Resultado Final temRegraEspecial:", temRegraEspecial);
-  console.log("========================");
-  // --- DEBUG END ---
-
   // 3. SE NÃO ESTÁ SOB ATAQUE, VERIFICAMOS A TRETA
-  /*  const temRegraEspecial =
-    !!MAPA_GERAL_DE_REGRAS[modoAtivo]?.[carta.acaoEspecial || ""]; */
+  const temRegraEspecial =
+    !!MAPA_GERAL_DE_REGRAS[modoAtivo]?.[carta.acaoEspecial || ""];
 
   if (
     temRegraEspecial ||
@@ -198,8 +193,11 @@ export function temCartaJogavel(
   cartaTopo: CartaUno | null,
   corAtual: string | null,
   precisaComprar: boolean,
+  modoAtivo: ModoJogoID,
 ): boolean {
-  return mao.some((c) => podeJogar(c, cartaTopo, corAtual, precisaComprar));
+  return mao.some((c) =>
+    podeJogar(c, cartaTopo, corAtual, precisaComprar, modoAtivo),
+  );
 }
 
 export const ordenarMao = (mao: CartaUno[], prioridade: "cor" | "valor") => {

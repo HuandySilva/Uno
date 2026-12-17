@@ -20,6 +20,7 @@ import { ehCartaDeBloqueio, ehCoringa } from "@/utils/gameHelpers";
 import { useSettings } from "../context/SettingsContext";
 
 const initialState: UnoState = {
+  modoAtivo: "classico",
   baralho: [],
   maoJogador: [],
   maoPC: [],
@@ -190,6 +191,7 @@ export function useUnoGame() {
       type: "INICIAR_JOGO",
       payload: {
         ...initialState,
+        modoAtivo,
         baralho: novoBaralho,
         maoJogador: maoJogadorInicial,
         maoPC: maoPCInicial,
@@ -338,6 +340,7 @@ export function useUnoGame() {
       cartaTopo,
       corAtual,
       false,
+      modoAtivo,
     );
 
     if (!temJogada) {

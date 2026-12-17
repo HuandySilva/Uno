@@ -1,6 +1,8 @@
 import { CartaUno } from "./CartaUno";
+import type { ModoJogoID } from "../context/SettingsContext";
 
 export interface UnoState {
+  modoAtivo: ModoJogoID;
   baralho: CartaUno[];
   maoJogador: CartaUno[];
   maoPC: CartaUno[];

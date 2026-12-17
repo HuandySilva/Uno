@@ -58,6 +58,7 @@ export default function GameScreen() {
 
   function escolherCor(cor: string) {
     dispatch({ type: "MUDAR_COR", payload: cor });
+    dispatch({ type: "FINALIZAR_TURNO" });
   }
 
   return (
