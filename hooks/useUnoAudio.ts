@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
+import type { AudioPlayer } from "expo-audio";
 import * as SoundUtils from "../utils/soundUtils";
 import { useSettings } from "../context/SettingsContext";
 import { CartaUno } from "../types/CartaUno";
@@ -8,28 +9,41 @@ type SoundType = "card" | "draw" | "uno" | "punishment" | "shuffle" | "ending";
 
 export function useUnoAudio() {
   const { musicaAtivada, sonsAtivados } = useSettings();
-  const musicaRef = useRef<any>(null);
+  const musicaRef = useRef<AudioPlayer | null>(null);
+  const velocidadeMusicaRef = useRef(1);
 
   // Música de Fundo: Gerencia o ciclo de vida
   useEffect(() => {
-    const gerenciarMusica = async () => {
-      if (musicaAtivada) {
-        if (!musicaRef.current) {
-          musicaRef.current = await SoundUtils.playBackgroundMusic();
-        }
-      } else if (musicaRef.current) {
-        await musicaRef.current.stopAsync();
-        await musicaRef.current.unloadAsync();
-        musicaRef.current = null;
+    let cancelled = false;
+    let player: AudioPlayer | null = null;
+
+    const iniciarMusica = async () => {
+      if (!musicaAtivada) return;
+
+      player = await SoundUtils.playBackgroundMusic();
+      if (!player) return;
+
+      if (cancelled) {
+        player.pause();
+        player.remove();
+        return;
       }
+
+      musicaRef.current = player;
+      player.setPlaybackRate(velocidadeMusicaRef.current);
     };
 
-    gerenciarMusica();
+    void iniciarMusica();
 
     return () => {
-      if (musicaRef.current) {
-        musicaRef.current.stopAsync();
-        musicaRef.current.unloadAsync();
+      cancelled = true;
+
+      if (player) {
+        if (musicaRef.current === player) {
+          musicaRef.current = null;
+        }
+        player.pause();
+        player.remove();
       }
     };
   }, [musicaAtivada]);
@@ -72,5 +86,16 @@ export function useUnoAudio() {
     [sonsAtivados],
   );
 
-  return { tocarSom };
+  const ajustarVelocidadeMusica = useCallback((velocidade: number) => {
+    const velocidadeSegura = Number.isFinite(velocidade)
+      ? Math.min(2, Math.max(0.1, velocidade))
+      : 1;
+
+    velocidadeMusicaRef.current = velocidadeSegura;
+    if (musicaRef.current) {
+      musicaRef.current.setPlaybackRate(velocidadeSegura);
+    }
+  }, []);
+
+  return { tocarSom, ajustarVelocidadeMusica };
 }
